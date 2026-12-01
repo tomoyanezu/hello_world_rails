@@ -36,7 +36,7 @@ jobs:
           bundler-cache: true
 
       - name: Scan for security vulnerabilities in JavaScript dependencies
-        run: bundle exec bin/importmap audit
+        run: RUBYOPT=--disable=error_highlight bundle exec bin/importmap audit
 
   lint:
     runs-on: ubuntu-latest
