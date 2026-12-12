@@ -1,1 +1,1 @@
-json.array! @articles, partial: "articles/article", as: :article
+json.array! @users, :id, :name, :account, :email
