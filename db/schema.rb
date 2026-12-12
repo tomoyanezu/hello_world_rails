@@ -10,12 +10,14 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_12_095733) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_12_132724) do
   create_table "articles", charset: "utf8mb3", force: :cascade do |t|
     t.string "title"
     t.text "body"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "user_id", null: false
+    t.index ["user_id"], name: "index_articles_on_user_id"
   end
 
   create_table "users", charset: "utf8mb3", force: :cascade do |t|
@@ -25,4 +27,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_12_095733) do
     t.datetime "updated_at", null: false
     t.string "email"
   end
+
+  add_foreign_key "articles", "users"
 end
