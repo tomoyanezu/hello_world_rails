@@ -18,8 +18,9 @@ RSpec.describe User, type: :model do
   end
 
   context "すでに同じ名前の account が存在しているとき" do
+    before { FactoryBot.create(:user, account: "test_account") }
     fit "ユーザーが作られない" do
-      FactoryBot.create(:user, account: "test_account")
+      # FactoryBot.create(:user, account: "test_account")
       # user = User.new(name: "test_name", account: "test_account", email: "test@example.com")
       user = FactoryBot.build(:user, account: "test_account")
       expect(user.valid?).to eq false
