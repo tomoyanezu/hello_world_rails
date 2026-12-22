@@ -17,8 +17,25 @@ RSpec.describe "Users", type: :request do
   end
 
   describe "POST /users" do
-    it "ユーザーのレコードを作成できる" do
-    end
+    subject { post users_path, params: { user: user_params } }
+    context "適切なパラメータを送信したとき" do
+      let(:user_params) { { account: "test_account", name: "test_name", email: "test@example.com" } }
+     it "ユーザーのレコードを作成できる" do
+      expect { subject }.to change { User.count }.by(1)
+      res = JSON.parse(response.body)
+      expect(res["account"]).to eq user_params[:account]
+      expect(res["name"]).to eq user_params[:name]
+      expect(res["email"]).to eq user_params[:email]
+      expect(response).to have_http_status(200)
+     end
+   end
+    context "不適切なパラメータを送信したとき" do
+      let(:user_params) { attributes_for(:user, account: nil) }
+     fit "ユーザーのレコードを作成できない" do
+      expect { subject }.to change { User.count }.by(0)
+      expect(response).to have_http_status(422)
+     end
+   end
   end
 
   describe "GET /users/:id" do
@@ -41,7 +58,7 @@ RSpec.describe "Users", type: :request do
 
     context "指定したidのユーザーが存在しない場合" do
       let(:user_id) { 9999999999 }
-      fit "指定したidのユーザーが見つからない" do
+      it "指定したidのユーザーが見つからない" do
         subject
         expect(response).to have_http_status(:not_found)
       end
