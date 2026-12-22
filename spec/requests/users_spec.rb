@@ -31,7 +31,7 @@ RSpec.describe "Users", type: :request do
    end
     context "不適切なパラメータを送信したとき" do
       let(:user_params) { attributes_for(:user, account: nil) }
-     fit "ユーザーのレコードを作成できない" do
+     it "ユーザーのレコードを作成できない" do
       expect { subject }.to change { User.count }.by(0)
       expect(response).to have_http_status(422)
      end
@@ -66,9 +66,20 @@ RSpec.describe "Users", type: :request do
   end
 
   describe "PUT /users/:id" do
-    it "任意のユーザーのレコードを更新できる" do
+    subject { put user_path(user_id), params: { user: update_params } }
+
+    let(:update_params) { { account: Faker::Internet.unique.username, created_at: "2026-01-01" } }
+    let(:user_id) { user.id }
+    let(:user) { FactoryBot.create(:user) }
+
+    fit "任意のユーザーのレコードを更新できる" do
+      expect { subject }.to change { user.reload.account }.from(user.account).to(update_params[:account])
+      expect(user.reload.name).to eq user.name
+      expect(user.reload.email).to eq user.email
+      expect(user.reload.created_at).to eq user.created_at
+      expect(response).to have_http_status(200)
     end
-  end
+    end
 
   describe "DELETE /users/:id" do
     it "任意のユーザーのレコードを削除できる" do
