@@ -1,7 +1,7 @@
 FactoryBot.define do
   factory :user do
     account { Faker::Internet.unique.username }
-    name { Faker::Name.name }
-    email { Faker::Internet.email }
+    sequence(:name) { |n| "#{n}_#{Faker::Name.name}" }
+    sequence(:email) { |n| "#{n}_#{Faker::Internet.email}" }
   end
 end
