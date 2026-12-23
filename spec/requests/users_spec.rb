@@ -72,7 +72,7 @@ RSpec.describe "Users", type: :request do
     let(:user_id) { user.id }
     let(:user) { FactoryBot.create(:user) }
 
-    fit "任意のユーザーのレコードを更新できる" do
+    it "任意のユーザーのレコードを更新できる" do
       expect { subject }.to change { user.reload.account }.from(user.account).to(update_params[:account])
       expect(user.reload.name).to eq user.name
       expect(user.reload.email).to eq user.email
@@ -82,7 +82,13 @@ RSpec.describe "Users", type: :request do
     end
 
   describe "DELETE /users/:id" do
-    it "任意のユーザーのレコードを削除できる" do
+    subject { delete(user_path(user_id)) }
+    let(:user_id) { user.id }
+    let!(:user) { create(:user) }
+
+
+    fit "任意のユーザーのレコードを削除できる" do
+      expect { subject }.to change { User.count }.by(-1)
     end
   end
 end
